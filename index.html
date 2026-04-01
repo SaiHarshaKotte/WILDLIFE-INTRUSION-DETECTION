@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WildGuard Analytics</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">🐾 WildGuard</div>
+        <nav>
+            <a class="active">Dashboard</a>
+            <a>Analytics</a>
+            <a>Detections</a>
+            <a>Settings</a>
+        </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Wildlife Monitoring Dashboard</h1>
+            <div class="live-indicator">
+                <span></span> Live
+            </div>
+        </header>
+
+        <!-- Stats -->
+        <section class="stats">
+            <div class="card glow">
+                <h3>Total Detections</h3>
+                <p id="totalCount">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Last Animal</h3>
+                <p id="lastAnimal">-</p>
+            </div>
+
+            <div class="card">
+                <h3>Last Detection</h3>
+                <p id="lastTime">-</p>
+            </div>
+        </section>
+
+        <!-- Charts -->
+        <section class="charts">
+            <div class="chart-box">
+                <canvas id="barChart"></canvas>
+            </div>
+            <div class="chart-box">
+                <canvas id="lineChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Recent -->
+        <section class="recent">
+            <h2>Recent Detections</h2>
+            <div id="detections" class="detection-grid"></div>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
